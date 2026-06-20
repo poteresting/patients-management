@@ -15,5 +15,35 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://patients:patients@db:5432/patients?schema=public
+      JWT_SECRET: dev-docker-secret-change-me
+      JWT_EXPIRES_IN: 15m
+      CHAOS_ENABLED: 'true'
+      COOKIE_SECURE: 'false'
+      COOKIE_SAMESITE: lax
+      CORS_ORIGIN: http://localhost:3000
+      PORT: '3001'
+    ports:
+      - '3001:3001'
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:3001
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - '3000:3000'
+
 volumes:
   pgdata:

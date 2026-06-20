@@ -2,11 +2,18 @@
 
 Full-stack patients management — NestJS + Prisma + PostgreSQL backend, Next.js + TypeScript frontend.
 
-## Prerequisites
-- Node 20+ and npm
-- Docker (for PostgreSQL)
+## Run with Docker (one command)
 
-## Quick start
+```bash
+docker compose up --build      # starts Postgres + backend (:3001) + frontend (:3000), runs migrations + seed
+# open http://localhost:3000  — admin@example.com / user@example.com — password123
+```
+
+## Prerequisites (for local dev)
+- Node 20+ and npm
+- Docker (for PostgreSQL via `docker compose up -d db`)
+
+## Quick start (local dev)
 
 ### 1. Backend
 ```bash
@@ -45,7 +52,7 @@ Highlights: real JWT (httpOnly cookie) + bcrypt; RBAC enforced as guards (author
 - `npm audit` reports advisories whose only fixes require `next@16` (a breaking major). We stay on Next 14 deliberately; each advisory is dev/build-time only or depends on a Next feature this app doesn't use (no `next/image`, no rewrites, client-rendered). See [ADR 0011](docs/research/0011-frontend-dependency-advisories.md).
 
 ## What I cut and why
-- **Cloud hosting** — `docker compose up` + local dev is the reproducible alternative; deploying adds variance without strengthening a code walkthrough.
+- **Cloud hosting** — `docker compose up --build` runs the full stack locally (Postgres + backend + frontend); deploying adds variance without strengthening a code walkthrough.
 - **Dark mode** — light theme only. shadcn's default `.dark` palette + `darkMode: class` are kept as groundwork, not wired (no `ThemeProvider`; toaster pinned light). Finishing it means porting the custom brand/semantic tokens into `.dark` and adding a `next-themes` provider + toggle.
 - **Infinite scroll** — chose classic pagination (server already returns `total`); simpler to reason about.
 - **Broad test coverage** — focused, high-signal tests over auth/RBAC, the flaky surface, and pure frontend logic, rather than blanket coverage.
