@@ -1,6 +1,6 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { createPatient, deletePatient, fetchPatient, fetchPatients, updatePatient, type PatientsParams } from './api';
+import { createPatient, deletePatient, fetchPatients, updatePatient, type PatientsParams } from './api';
 import { removeFromPage, upsertInPage } from './optimistic';
 import type { Paginated, Patient } from '@/lib/types';
 import type { PatientFormValues } from '@/lib/schemas/patient';
@@ -14,14 +14,6 @@ export function usePatients(params: PatientsParams) {
     queryKey: patientsKey(params),
     queryFn: () => fetchPatients(params),
     placeholderData: keepPreviousData,
-  });
-}
-
-export function usePatient(id: string | null) {
-  return useQuery({
-    queryKey: ['patient', id],
-    queryFn: () => fetchPatient(id as string),
-    enabled: !!id,
   });
 }
 
