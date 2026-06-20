@@ -12,19 +12,37 @@ describe('AuthService.validateUser', () => {
   beforeEach(() => jest.clearAllMocks());
 
   it('returns the user (sans hash) on correct credentials', async () => {
-    prisma.user.findUnique.mockResolvedValue({ id: '1', email: 'a@b.c', passwordHash: hash, role: 'admin' });
-    await expect(service.validateUser('a@b.c', 'password123')).resolves.toEqual({
-      id: '1', email: 'a@b.c', role: 'admin',
+    prisma.user.findUnique.mockResolvedValue({
+      id: '1',
+      email: 'a@b.c',
+      passwordHash: hash,
+      role: 'admin',
     });
+    await expect(service.validateUser('a@b.c', 'password123')).resolves.toEqual(
+      {
+        id: '1',
+        email: 'a@b.c',
+        role: 'admin',
+      },
+    );
   });
 
   it('throws Unauthorized on wrong password', async () => {
-    prisma.user.findUnique.mockResolvedValue({ id: '1', email: 'a@b.c', passwordHash: hash, role: 'admin' });
-    await expect(service.validateUser('a@b.c', 'nope')).rejects.toBeInstanceOf(UnauthorizedException);
+    prisma.user.findUnique.mockResolvedValue({
+      id: '1',
+      email: 'a@b.c',
+      passwordHash: hash,
+      role: 'admin',
+    });
+    await expect(service.validateUser('a@b.c', 'nope')).rejects.toBeInstanceOf(
+      UnauthorizedException,
+    );
   });
 
   it('throws Unauthorized on unknown email', async () => {
     prisma.user.findUnique.mockResolvedValue(null);
-    await expect(service.validateUser('x@y.z', 'password123')).rejects.toBeInstanceOf(UnauthorizedException);
+    await expect(
+      service.validateUser('x@y.z', 'password123'),
+    ).rejects.toBeInstanceOf(UnauthorizedException);
   });
 });

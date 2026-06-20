@@ -40,7 +40,9 @@ export class PatientsService {
   }
 
   async create(dto: CreatePatientDto) {
-    return this.prisma.patient.create({ data: { ...dto, dob: new Date(dto.dob) } });
+    return this.prisma.patient.create({
+      data: { ...dto, dob: new Date(dto.dob) },
+    });
   }
 
   async update(id: string, dto: UpdatePatientDto) {

@@ -18,7 +18,13 @@ describe('PatientsService', () => {
   it('findMany builds search OR, paginates, sorts, and returns total', async () => {
     prisma.patient.findMany.mockResolvedValue([{ id: '1' }]);
     prisma.patient.count.mockResolvedValue(42);
-    const q: QueryPatientsDto = { page: 2, limit: 10, search: 'smi', sortBy: 'lastName', sortDir: 'desc' };
+    const q: QueryPatientsDto = {
+      page: 2,
+      limit: 10,
+      search: 'smi',
+      sortBy: 'lastName',
+      sortDir: 'desc',
+    };
 
     const res = await service.findMany(q);
 
@@ -33,12 +39,16 @@ describe('PatientsService', () => {
 
   it('findOne throws NotFound when missing', async () => {
     prisma.patient.findUnique.mockResolvedValue(null);
-    await expect(service.findOne('x')).rejects.toBeInstanceOf(NotFoundException);
+    await expect(service.findOne('x')).rejects.toBeInstanceOf(
+      NotFoundException,
+    );
   });
 
   it('update throws NotFound when missing', async () => {
     prisma.patient.findUnique.mockResolvedValue(null);
-    await expect(service.update('x', { firstName: 'A' })).rejects.toBeInstanceOf(NotFoundException);
+    await expect(
+      service.update('x', { firstName: 'A' }),
+    ).rejects.toBeInstanceOf(NotFoundException);
   });
 
   it('remove throws NotFound when missing', async () => {

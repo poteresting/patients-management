@@ -1,5 +1,10 @@
 import { plainToInstance } from 'class-transformer';
-import { IsBooleanString, IsNotEmpty, IsString, validateSync } from 'class-validator';
+import {
+  IsBooleanString,
+  IsNotEmpty,
+  IsString,
+  validateSync,
+} from 'class-validator';
 
 class EnvVars {
   @IsString() @IsNotEmpty() DATABASE_URL!: string;
@@ -11,8 +16,11 @@ class EnvVars {
 }
 
 export function validateEnv(config: Record<string, unknown>) {
-  const validated = plainToInstance(EnvVars, config, { enableImplicitConversion: true });
+  const validated = plainToInstance(EnvVars, config, {
+    enableImplicitConversion: true,
+  });
   const errors = validateSync(validated, { skipMissingProperties: false });
-  if (errors.length > 0) throw new Error(`Invalid environment: ${errors.toString()}`);
+  if (errors.length > 0)
+    throw new Error(`Invalid environment: ${errors.toString()}`);
   return config;
 }
