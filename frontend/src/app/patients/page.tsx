@@ -1,10 +1,11 @@
 'use client';
 import { useCallback, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { PatientFormDialog } from '@/components/patients/patient-form-dialog';
 import { PatientsTable } from '@/components/patients/patients-table';
 import { PatientsToolbar } from '@/components/patients/patients-toolbar';
 import { useAuth } from '@/lib/auth/auth-context';
-import { usePatients } from '@/lib/patients/hooks';
+import { useCreatePatient, usePatients } from '@/lib/patients/hooks';
 import type { PatientsParams } from '@/lib/patients/api';
 
 const PAGE_SIZE = 10;
@@ -19,8 +20,10 @@ export default function PatientsPage() {
     sortBy: 'lastName',
     sortDir: 'asc',
   });
+  const [createOpen, setCreateOpen] = useState(false);
 
   const { data, isLoading, isError, refetch, isFetching } = usePatients(params);
+  const createMut = useCreatePatient();
   const total = data?.total ?? 0;
   const pageCount = Math.max(1, Math.ceil(total / params.limit));
 
@@ -48,7 +51,7 @@ export default function PatientsPage() {
         search={params.search}
         onSearchChange={handleSearchChange}
         canCreate={canMutate}
-        onCreate={() => {}}
+        onCreate={() => setCreateOpen(true)}
       />
 
       <PatientsTable
@@ -89,6 +92,16 @@ export default function PatientsPage() {
           </Button>
         </div>
       </div>
+
+      <PatientFormDialog
+        open={createOpen}
+        onOpenChange={setCreateOpen}
+        title="New patient"
+        description="Add a new patient record."
+        submitLabel="Create"
+        submitting={createMut.isPending}
+        onSubmit={(values) => createMut.mutate(values, { onSuccess: () => setCreateOpen(false) })}
+      />
     </section>
   );
 }

@@ -1,5 +1,9 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { fetchPatient, fetchPatients, type PatientsParams } from './api';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
+import { createPatient, fetchPatient, fetchPatients, type PatientsParams } from './api';
+import { upsertInPage } from './optimistic';
+import type { Paginated, Patient } from '@/lib/types';
+import type { PatientFormValues } from '@/lib/schemas/patient';
 
 export function patientsKey(params: PatientsParams) {
   return ['patients', params] as const;
@@ -18,5 +22,33 @@ export function usePatient(id: string | null) {
     queryKey: ['patient', id],
     queryFn: () => fetchPatient(id as string),
     enabled: !!id,
+  });
+}
+
+export function useCreatePatient() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (values: PatientFormValues) => createPatient(values),
+    onMutate: async (values) => {
+      await qc.cancelQueries({ queryKey: ['patients'] });
+      const snapshots = qc.getQueriesData<Paginated<Patient>>({ queryKey: ['patients'] });
+      const tempId = `temp-${Date.now()}`;
+      const optimistic: Patient = {
+        id: tempId,
+        ...values,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      };
+      qc.setQueriesData<Paginated<Patient>>({ queryKey: ['patients'] }, (old) =>
+        old ? upsertInPage(old, optimistic) : old,
+      );
+      return { snapshots };
+    },
+    onError: (_err, _values, ctx) => {
+      ctx?.snapshots.forEach(([key, data]) => qc.setQueryData(key, data));
+      toast.error('Could not create patient. Changes were reverted.');
+    },
+    onSuccess: () => toast.success('Patient created.'),
+    onSettled: () => qc.invalidateQueries({ queryKey: ['patients'] }),
   });
 }
