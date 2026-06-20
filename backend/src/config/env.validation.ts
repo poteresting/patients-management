@@ -1,6 +1,7 @@
 import { plainToInstance } from 'class-transformer';
 import {
   IsBooleanString,
+  IsIn,
   IsNotEmpty,
   IsString,
   validateSync,
@@ -12,6 +13,7 @@ class EnvVars {
   @IsString() @IsNotEmpty() JWT_EXPIRES_IN!: string;
   @IsBooleanString() CHAOS_ENABLED!: string;
   @IsBooleanString() COOKIE_SECURE!: string;
+  @IsIn(['lax', 'none', 'strict']) COOKIE_SAMESITE!: string;
   @IsString() @IsNotEmpty() CORS_ORIGIN!: string;
 }
 

@@ -37,7 +37,10 @@ export class AllExceptionsFilter implements ExceptionFilter {
 
     const logMsg = `${req.method} ${req.url} -> ${status} ${JSON.stringify(message)}`;
     if (status >= 500) {
-      this.logger.error(logMsg);
+      this.logger.error(
+        logMsg,
+        exception instanceof Error ? exception.stack : undefined,
+      );
     } else {
       this.logger.warn(logMsg);
     }

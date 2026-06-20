@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { Role } from '@prisma/client';
 import * as bcrypt from 'bcrypt';
+import type { CookieOptions } from 'express';
 import * as ms from 'ms';
 import type { StringValue } from 'ms';
 import { PrismaService } from '../prisma/prisma.service';
@@ -39,5 +40,14 @@ export class AuthService {
   getCookieMaxAgeMs(): number {
     const expiresIn = this.config.get<string>('JWT_EXPIRES_IN') ?? '15m';
     return ms(expiresIn as ms.StringValue);
+  }
+
+  getCookieOptions(): CookieOptions {
+    return {
+      httpOnly: true,
+      sameSite: (this.config.get<string>('COOKIE_SAMESITE') ??
+        'lax') as CookieOptions['sameSite'],
+      secure: this.config.get<string>('COOKIE_SECURE') === 'true',
+    };
   }
 }
