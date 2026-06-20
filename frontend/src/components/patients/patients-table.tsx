@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/table';
 import type { Patient } from '@/lib/types';
 import type { PatientsParams } from '@/lib/patients/api';
+import { formatDate } from '@/lib/format';
 
 type SortKey = PatientsParams['sortBy'];
 
@@ -64,10 +65,6 @@ function SortHeader({
   );
 }
 
-function formatDob(iso: string): string {
-  const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString();
-}
 
 export function PatientsTable(props: Props) {
   const { patients, isLoading, isError, onRetry, sortBy, sortDir, onSort, canMutate } = props;
@@ -126,7 +123,7 @@ export function PatientsTable(props: Props) {
                 <TableCell className="font-medium">{p.lastName}</TableCell>
                 <TableCell>{p.firstName}</TableCell>
                 <TableCell className="hidden md:table-cell">{p.email}</TableCell>
-                <TableCell className="hidden sm:table-cell">{formatDob(p.dob)}</TableCell>
+                <TableCell className="hidden sm:table-cell">{formatDate(p.dob)}</TableCell>
                 <TableCell className="text-right">
                   <div className="flex justify-end gap-2">
                     <Button variant="ghost" size="sm" onClick={() => props.onView(p)}>

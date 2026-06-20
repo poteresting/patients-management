@@ -1,12 +1,14 @@
 'use client';
 import { useCallback, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { PatientDetailsDialog } from '@/components/patients/patient-details-dialog';
 import { PatientFormDialog } from '@/components/patients/patient-form-dialog';
 import { PatientsTable } from '@/components/patients/patients-table';
 import { PatientsToolbar } from '@/components/patients/patients-toolbar';
 import { useAuth } from '@/lib/auth/auth-context';
-import { useCreatePatient, usePatients } from '@/lib/patients/hooks';
+import { useCreatePatient, usePatients, useUpdatePatient } from '@/lib/patients/hooks';
 import type { PatientsParams } from '@/lib/patients/api';
+import type { Patient } from '@/lib/types';
 
 const PAGE_SIZE = 10;
 
@@ -21,9 +23,13 @@ export default function PatientsPage() {
     sortDir: 'asc',
   });
   const [createOpen, setCreateOpen] = useState(false);
+  const [selected, setSelected] = useState<Patient | null>(null);
+  const [editOpen, setEditOpen] = useState(false);
+  const [viewOpen, setViewOpen] = useState(false);
 
   const { data, isLoading, isError, refetch, isFetching } = usePatients(params);
   const createMut = useCreatePatient();
+  const updateMut = useUpdatePatient();
   const total = data?.total ?? 0;
   const pageCount = Math.max(1, Math.ceil(total / params.limit));
 
@@ -63,8 +69,8 @@ export default function PatientsPage() {
         sortDir={params.sortDir}
         onSort={onSort}
         canMutate={canMutate}
-        onView={() => {}}
-        onEdit={() => {}}
+        onView={(p) => { setSelected(p); setViewOpen(true); }}
+        onEdit={(p) => { setSelected(p); setEditOpen(true); }}
         onDelete={() => {}}
       />
 
@@ -102,6 +108,32 @@ export default function PatientsPage() {
         submitting={createMut.isPending}
         onSubmit={(values) => createMut.mutate(values, { onSuccess: () => setCreateOpen(false) })}
       />
+
+      {selected && (
+        <PatientFormDialog
+          open={editOpen}
+          onOpenChange={setEditOpen}
+          title="Edit patient"
+          description="Update this patient record."
+          submitLabel="Save changes"
+          submitting={updateMut.isPending}
+          defaultValues={{
+            firstName: selected.firstName,
+            lastName: selected.lastName,
+            email: selected.email,
+            phoneNumber: selected.phoneNumber,
+            dob: selected.dob.slice(0, 10),
+          }}
+          onSubmit={(values) =>
+            updateMut.mutate(
+              { id: selected.id, values },
+              { onSuccess: () => setEditOpen(false) },
+            )
+          }
+        />
+      )}
+
+      <PatientDetailsDialog patient={selected} open={viewOpen} onOpenChange={setViewOpen} />
     </section>
   );
 }
