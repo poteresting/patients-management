@@ -25,4 +25,9 @@ describe('RolesGuard', () => {
     const reflector = { getAllAndOverride: () => ['admin'] } as unknown as Reflector;
     expect(() => new RolesGuard(reflector).canActivate(ctx('user'))).toThrow(ForbiddenException);
   });
+
+  it('forbids when the user is absent', () => {
+    const reflector = { getAllAndOverride: () => ['admin'] } as unknown as Reflector;
+    expect(() => new RolesGuard(reflector).canActivate(ctx())).toThrow(ForbiddenException);
+  });
 });
