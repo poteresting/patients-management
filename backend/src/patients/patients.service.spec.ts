@@ -9,6 +9,7 @@ describe('PatientsService', () => {
       count: jest.fn(),
       findUnique: jest.fn(),
       update: jest.fn(),
+      delete: jest.fn(),
     },
   } as any;
   const service = new PatientsService(prisma);
@@ -27,6 +28,7 @@ describe('PatientsService', () => {
     expect(args.take).toBe(10);
     expect(args.orderBy).toEqual({ lastName: 'desc' });
     expect(JSON.stringify(args.where)).toContain('smi');
+    expect(prisma.patient.count.mock.calls[0][0].where).toEqual(args.where);
   });
 
   it('findOne throws NotFound when missing', async () => {
@@ -37,5 +39,10 @@ describe('PatientsService', () => {
   it('update throws NotFound when missing', async () => {
     prisma.patient.findUnique.mockResolvedValue(null);
     await expect(service.update('x', { firstName: 'A' })).rejects.toBeInstanceOf(NotFoundException);
+  });
+
+  it('remove throws NotFound when missing', async () => {
+    prisma.patient.findUnique.mockResolvedValue(null);
+    await expect(service.remove('x')).rejects.toBeInstanceOf(NotFoundException);
   });
 });
