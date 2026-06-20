@@ -13,8 +13,8 @@ export function AppHeader() {
         <span className="font-semibold tracking-tight">Patients</span>
         <div className="flex items-center gap-3">
           {user && (
-            <span className="hidden items-center gap-2 text-sm text-muted-foreground sm:flex">
-              {user.email}
+            <span className="flex items-center gap-2 text-sm text-muted-foreground">
+              <span className="hidden sm:inline">{user.email}</span>
               <Badge variant={user.role === 'admin' ? 'default' : 'secondary'}>
                 {user.role}
               </Badge>

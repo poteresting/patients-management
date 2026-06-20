@@ -100,7 +100,7 @@ export function PatientsTable(props: Props) {
           {!isLoading && isError && (
             <TableRow>
               <TableCell colSpan={5} className="py-10 text-center">
-                <p className="mb-3 text-sm text-destructive">Failed to load patients.</p>
+                <p role="alert" className="mb-3 text-sm text-destructive">Failed to load patients.</p>
                 <Button variant="outline" size="sm" onClick={onRetry}>
                   Retry
                 </Button>

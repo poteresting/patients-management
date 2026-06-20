@@ -19,7 +19,7 @@ export function PatientsToolbar({ search, onSearchChange, canCreate, onCreate }:
   }, [local, onSearchChange]);
 
   return (
-    <div className="flex items-center justify-between gap-3 pb-4">
+    <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
       <Input
         placeholder="Search by name or email…"
         value={local}

@@ -25,14 +25,3 @@ export function removeFromPage(
     total: Math.max(0, page.total - 1),
   };
 }
-
-export function replaceId(
-  page: Paginated<Patient>,
-  tempId: string,
-  real: Patient,
-): Paginated<Patient> {
-  return {
-    ...page,
-    data: page.data.map((p) => (p.id === tempId ? real : p)),
-  };
-}

@@ -41,15 +41,25 @@ export function PatientForm({ defaultValues, submitting, submitLabel, onSubmit, 
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
-      {FIELDS.map((f) => (
-        <div key={f.name} className="space-y-1.5">
-          <Label htmlFor={f.name}>{f.label}</Label>
-          <Input id={f.name} type={f.type} {...register(f.name)} />
-          {errors[f.name] && (
-            <p className="text-sm text-destructive">{errors[f.name]?.message}</p>
-          )}
-        </div>
-      ))}
+      {FIELDS.map((f) => {
+        const errorMsg = errors[f.name]?.message;
+        const errorId = `${f.name}-error`;
+        return (
+          <div key={f.name} className="space-y-1.5">
+            <Label htmlFor={f.name}>{f.label}</Label>
+            <Input
+              id={f.name}
+              type={f.type}
+              aria-invalid={!!errorMsg}
+              aria-describedby={errorMsg ? errorId : undefined}
+              {...register(f.name)}
+            />
+            {errorMsg && (
+              <p id={errorId} className="text-sm text-destructive">{errorMsg}</p>
+            )}
+          </div>
+        );
+      })}
       <div className="flex justify-end gap-2 pt-2">
         <Button type="button" variant="outline" onClick={onCancel} disabled={submitting}>
           Cancel

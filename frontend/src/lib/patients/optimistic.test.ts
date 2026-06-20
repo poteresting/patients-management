@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { removeFromPage, replaceId, upsertInPage } from './optimistic';
+import { removeFromPage, upsertInPage } from './optimistic';
 import type { Paginated, Patient } from '@/lib/types';
 
 const mk = (id: string, last = 'X'): Patient => ({
@@ -29,12 +29,5 @@ describe('optimistic reducers', () => {
     const r = removeFromPage(page, '1');
     expect(r.data.map((p) => p.id)).toEqual(['2']);
     expect(r.total).toBe(1);
-  });
-  it('replaceId swaps a temp id for the real record', () => {
-    const withTemp = upsertInPage(page, mk('temp-1'));
-    const r = replaceId(withTemp, 'temp-1', mk('99'));
-    expect(r.data.find((p) => p.id === 'temp-1')).toBeUndefined();
-    expect(r.data[0]!.id).toBe('99');
-    expect(r.total).toBe(3);
   });
 });

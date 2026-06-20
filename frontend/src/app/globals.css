@@ -9,6 +9,19 @@
 }
 
 @layer base {
+  a,
+  button {
+    @apply transition-colors;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer base {
   :root {
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
