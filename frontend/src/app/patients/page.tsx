@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { DeletePatientDialog } from '@/components/patients/delete-patient-dialog';
 import { PatientDetailsDialog } from '@/components/patients/patient-details-dialog';
@@ -38,16 +38,22 @@ export default function PatientsPage() {
 
   const rows = data?.data ?? [];
 
+  useEffect(() => {
+    if (data && params.page > pageCount) {
+      setParams((p) => ({ ...p, page: pageCount }));
+    }
+  }, [data, pageCount, params.page]);
+
   const handleSearchChange = useCallback((search: string) => setParams((p) => ({ ...p, page: 1, search })), []);
 
-  function onSort(key: PatientsParams['sortBy']) {
+  const handleSort = useCallback((key: PatientsParams['sortBy']) => {
     setParams((p) => ({
       ...p,
       page: 1,
       sortBy: key,
       sortDir: p.sortBy === key && p.sortDir === 'asc' ? 'desc' : 'asc',
     }));
-  }
+  }, []);
 
   return (
     <section>
@@ -70,7 +76,7 @@ export default function PatientsPage() {
         onRetry={() => refetch()}
         sortBy={params.sortBy}
         sortDir={params.sortDir}
-        onSort={onSort}
+        onSort={handleSort}
         canMutate={canMutate}
         onView={(p) => { setSelected(p); setViewOpen(true); }}
         onEdit={(p) => { setSelected(p); setEditOpen(true); }}

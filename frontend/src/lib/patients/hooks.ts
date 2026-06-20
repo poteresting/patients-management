@@ -32,7 +32,7 @@ export function useCreatePatient() {
     onMutate: async (values) => {
       await qc.cancelQueries({ queryKey: ['patients'] });
       const snapshots = qc.getQueriesData<Paginated<Patient>>({ queryKey: ['patients'] });
-      const tempId = `temp-${Date.now()}`;
+      const tempId = `temp-${crypto.randomUUID()}`;
       const optimistic: Patient = {
         id: tempId,
         ...values,
