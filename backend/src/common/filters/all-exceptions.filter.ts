@@ -18,7 +18,9 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const req = http.getRequest<Request>();
 
     const status =
-      exception instanceof HttpException ? exception.getStatus() : HttpStatus.INTERNAL_SERVER_ERROR;
+      exception instanceof HttpException
+        ? exception.getStatus()
+        : HttpStatus.INTERNAL_SERVER_ERROR;
 
     let message: string | string[] = 'Internal server error';
     let error = 'InternalServerError';
@@ -26,12 +28,19 @@ export class AllExceptionsFilter implements ExceptionFilter {
       const body = exception.getResponse();
       if (typeof body === 'string') message = body;
       else if (typeof body === 'object' && body !== null) {
-        message = (body as { message?: string | string[] }).message ?? exception.message;
+        message =
+          (body as { message?: string | string[] }).message ??
+          exception.message;
         error = (body as { error?: string }).error ?? exception.name;
       }
     }
 
-    this.logger.error(`${req.method} ${req.url} -> ${status} ${JSON.stringify(message)}`);
+    const logMsg = `${req.method} ${req.url} -> ${status} ${JSON.stringify(message)}`;
+    if (status >= 500) {
+      this.logger.error(logMsg);
+    } else {
+      this.logger.warn(logMsg);
+    }
 
     res.status(status).json({
       statusCode: status,

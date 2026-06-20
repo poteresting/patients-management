@@ -25,6 +25,7 @@ model Patient {
   id          String   @id @default(uuid())
   firstName   String
   lastName    String
+  /// Contact email — intentionally NOT unique; a contact address may belong to multiple patient records. Identity is id.
   email       String
   phoneNumber String
   dob         DateTime

@@ -14,7 +14,10 @@ export class AuthController {
   ) {}
 
   @Post('login')
-  async login(@Body() dto: LoginDto, @Res({ passthrough: true }) res: Response) {
+  async login(
+    @Body() dto: LoginDto,
+    @Res({ passthrough: true }) res: Response,
+  ) {
     const user = await this.auth.validateUser(dto.email, dto.password);
     const token = this.auth.signToken(user);
     res.cookie(ACCESS_TOKEN_COOKIE, token, {
@@ -28,7 +31,11 @@ export class AuthController {
 
   @Post('logout')
   logout(@Res({ passthrough: true }) res: Response) {
-    res.clearCookie(ACCESS_TOKEN_COOKIE);
+    res.clearCookie(ACCESS_TOKEN_COOKIE, {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: this.config.get<string>('COOKIE_SECURE') === 'true',
+    });
     return { ok: true };
   }
 
