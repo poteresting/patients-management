@@ -1,12 +1,13 @@
 'use client';
 import { useCallback, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { DeletePatientDialog } from '@/components/patients/delete-patient-dialog';
 import { PatientDetailsDialog } from '@/components/patients/patient-details-dialog';
 import { PatientFormDialog } from '@/components/patients/patient-form-dialog';
 import { PatientsTable } from '@/components/patients/patients-table';
 import { PatientsToolbar } from '@/components/patients/patients-toolbar';
 import { useAuth } from '@/lib/auth/auth-context';
-import { useCreatePatient, usePatients, useUpdatePatient } from '@/lib/patients/hooks';
+import { useCreatePatient, useDeletePatient, usePatients, useUpdatePatient } from '@/lib/patients/hooks';
 import type { PatientsParams } from '@/lib/patients/api';
 import type { Patient } from '@/lib/types';
 
@@ -26,10 +27,12 @@ export default function PatientsPage() {
   const [selected, setSelected] = useState<Patient | null>(null);
   const [editOpen, setEditOpen] = useState(false);
   const [viewOpen, setViewOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
 
   const { data, isLoading, isError, refetch, isFetching } = usePatients(params);
   const createMut = useCreatePatient();
   const updateMut = useUpdatePatient();
+  const deleteMut = useDeletePatient();
   const total = data?.total ?? 0;
   const pageCount = Math.max(1, Math.ceil(total / params.limit));
 
@@ -71,7 +74,7 @@ export default function PatientsPage() {
         canMutate={canMutate}
         onView={(p) => { setSelected(p); setViewOpen(true); }}
         onEdit={(p) => { setSelected(p); setEditOpen(true); }}
-        onDelete={() => {}}
+        onDelete={(p) => { setSelected(p); setDeleteOpen(true); }}
       />
 
       <div className="mt-4 flex items-center justify-between text-sm text-muted-foreground">
@@ -134,6 +137,17 @@ export default function PatientsPage() {
       )}
 
       <PatientDetailsDialog patient={selected} open={viewOpen} onOpenChange={setViewOpen} />
+
+      <DeletePatientDialog
+        patient={selected}
+        open={deleteOpen}
+        onOpenChange={setDeleteOpen}
+        deleting={deleteMut.isPending}
+        onConfirm={() =>
+          selected &&
+          deleteMut.mutate(selected.id, { onSuccess: () => setDeleteOpen(false) })
+        }
+      />
     </section>
   );
 }

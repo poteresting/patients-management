@@ -1,7 +1,7 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { createPatient, fetchPatient, fetchPatients, updatePatient, type PatientsParams } from './api';
-import { upsertInPage } from './optimistic';
+import { createPatient, deletePatient, fetchPatient, fetchPatients, updatePatient, type PatientsParams } from './api';
+import { removeFromPage, upsertInPage } from './optimistic';
 import type { Paginated, Patient } from '@/lib/types';
 import type { PatientFormValues } from '@/lib/schemas/patient';
 
@@ -49,6 +49,27 @@ export function useCreatePatient() {
       toast.error('Could not create patient. Changes were reverted.');
     },
     onSuccess: () => toast.success('Patient created.'),
+    onSettled: () => qc.invalidateQueries({ queryKey: ['patients'] }),
+  });
+}
+
+export function useDeletePatient() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => deletePatient(id),
+    onMutate: async (id) => {
+      await qc.cancelQueries({ queryKey: ['patients'] });
+      const snapshots = qc.getQueriesData<Paginated<Patient>>({ queryKey: ['patients'] });
+      qc.setQueriesData<Paginated<Patient>>({ queryKey: ['patients'] }, (old) =>
+        old ? removeFromPage(old, id) : old,
+      );
+      return { snapshots };
+    },
+    onError: (_e, _id, ctx) => {
+      ctx?.snapshots.forEach(([key, data]) => qc.setQueryData(key, data));
+      toast.error('Could not delete patient. Changes were reverted.');
+    },
+    onSuccess: () => toast.success('Patient deleted.'),
     onSettled: () => qc.invalidateQueries({ queryKey: ['patients'] }),
   });
 }
