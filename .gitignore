@@ -1,0 +1,14 @@
+# deps / build
+node_modules/
+dist/
+coverage/
+
+# env
+.env
+*.local
+
+# Claude Code workspace (auto-generated)
+.superpowers/
+
+# os
+.DS_Store
