@@ -58,7 +58,7 @@ export default function PatientsPage() {
   return (
     <section>
       <div className="mb-4 flex items-baseline justify-between">
-        <h1 className="text-xl font-semibold tracking-tight">Patients</h1>
+        <h1 className="text-2xl font-semibold text-brand tracking-tight">Patients</h1>
         {isFetching && <span className="text-xs text-muted-foreground">Updating…</span>}
       </div>
 

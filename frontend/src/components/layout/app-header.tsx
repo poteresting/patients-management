@@ -10,7 +10,7 @@ export function AppHeader() {
   return (
     <header className="sticky top-0 z-10 border-b bg-background/95 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4">
-        <span className="font-semibold tracking-tight">Patients</span>
+        <span className="text-brand text-base font-semibold tracking-tight">Patients</span>
         <div className="flex items-center gap-3">
           {user && (
             <span className="flex items-center gap-2 text-sm text-muted-foreground">

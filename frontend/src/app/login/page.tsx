@@ -52,7 +52,7 @@ export default function LoginPage() {
         noValidate
       >
         <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight">Sign in</h1>
+          <h1 className="text-2xl font-semibold text-brand tracking-tight">Sign in</h1>
           <p className="text-sm text-muted-foreground">
             Patients Management System
           </p>
