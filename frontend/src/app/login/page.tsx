@@ -52,7 +52,9 @@ export default function LoginPage() {
         noValidate
       >
         <div className="space-y-1">
-          <h1 className="text-2xl font-semibold text-brand tracking-tight">Sign in</h1>
+          <h1 className="text-2xl font-semibold text-brand tracking-tight">
+            Sign in
+          </h1>
           <p className="text-sm text-muted-foreground">
             Patients Management System
           </p>
@@ -68,7 +70,9 @@ export default function LoginPage() {
             {...register('email')}
           />
           {errors.email && (
-            <p id="email-error" className="text-sm text-destructive">{errors.email.message}</p>
+            <p id="email-error" className="text-sm text-destructive">
+              {errors.email.message}
+            </p>
           )}
         </div>
         <div className="space-y-2">
@@ -82,11 +86,15 @@ export default function LoginPage() {
             {...register('password')}
           />
           {errors.password && (
-            <p id="password-error" className="text-sm text-destructive">{errors.password.message}</p>
+            <p id="password-error" className="text-sm text-destructive">
+              {errors.password.message}
+            </p>
           )}
         </div>
         {formError && (
-          <p role="alert" className="text-sm text-destructive">{formError}</p>
+          <p role="alert" className="text-sm text-destructive">
+            {formError}
+          </p>
         )}
         <Button type="submit" className="w-full" disabled={isSubmitting}>
           {isSubmitting ? 'Signing in…' : 'Sign in'}

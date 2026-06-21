@@ -41,7 +41,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   });
 
   const logoutMut = useMutation({
-    mutationFn: () => apiFetch<{ ok: true }>('/auth/logout', { method: 'POST' }),
+    mutationFn: () =>
+      apiFetch<{ ok: true }>('/auth/logout', { method: 'POST' }),
     onSuccess: () => {
       qc.setQueryData(['me'], null);
       qc.removeQueries({ queryKey: ['patients'] });

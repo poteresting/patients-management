@@ -14,7 +14,11 @@ interface Props {
   onOpenChange: (open: boolean) => void;
 }
 
-const ROWS: { label: string; key: keyof Patient; format?: (v: string) => string }[] = [
+const ROWS: {
+  label: string;
+  key: keyof Patient;
+  format?: (v: string) => string;
+}[] = [
   { label: 'First name', key: 'firstName' },
   { label: 'Last name', key: 'lastName' },
   { label: 'Email', key: 'email' },

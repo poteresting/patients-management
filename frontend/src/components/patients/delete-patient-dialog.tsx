@@ -18,7 +18,13 @@ interface Props {
   deleting: boolean;
 }
 
-export function DeletePatientDialog({ patient, open, onOpenChange, onConfirm, deleting }: Props) {
+export function DeletePatientDialog({
+  patient,
+  open,
+  onOpenChange,
+  onConfirm,
+  deleting,
+}: Props) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-sm">
@@ -31,7 +37,11 @@ export function DeletePatientDialog({ patient, open, onOpenChange, onConfirm, de
           </DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={deleting}>
+          <Button
+            variant="outline"
+            onClick={() => onOpenChange(false)}
+            disabled={deleting}
+          >
             Cancel
           </Button>
           <Button variant="destructive" onClick={onConfirm} disabled={deleting}>

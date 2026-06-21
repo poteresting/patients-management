@@ -11,7 +11,12 @@ interface Props {
   onCreate: () => void;
 }
 
-export function PatientsToolbar({ search, onSearchChange, canCreate, onCreate }: Props) {
+export function PatientsToolbar({
+  search,
+  onSearchChange,
+  canCreate,
+  onCreate,
+}: Props) {
   const [local, setLocal] = useState(search);
   useEffect(() => {
     const t = setTimeout(() => onSearchChange(local), 300);

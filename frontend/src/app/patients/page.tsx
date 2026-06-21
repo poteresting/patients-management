@@ -7,7 +7,12 @@ import { PatientFormDialog } from '@/components/patients/patient-form-dialog';
 import { PatientsTable } from '@/components/patients/patients-table';
 import { PatientsToolbar } from '@/components/patients/patients-toolbar';
 import { useAuth } from '@/lib/auth/auth-context';
-import { useCreatePatient, useDeletePatient, usePatients, useUpdatePatient } from '@/lib/patients/hooks';
+import {
+  useCreatePatient,
+  useDeletePatient,
+  usePatients,
+  useUpdatePatient,
+} from '@/lib/patients/hooks';
 import type { PatientsParams } from '@/lib/patients/api';
 import type { Patient } from '@/lib/types';
 
@@ -44,7 +49,10 @@ export default function PatientsPage() {
     }
   }, [data, pageCount, params.page]);
 
-  const handleSearchChange = useCallback((search: string) => setParams((p) => ({ ...p, page: 1, search })), []);
+  const handleSearchChange = useCallback(
+    (search: string) => setParams((p) => ({ ...p, page: 1, search })),
+    [],
+  );
 
   const handleSort = useCallback((key: PatientsParams['sortBy']) => {
     setParams((p) => ({
@@ -58,8 +66,12 @@ export default function PatientsPage() {
   return (
     <section>
       <div className="mb-4 flex items-baseline justify-between">
-        <h1 className="text-2xl font-semibold text-brand tracking-tight">Patients</h1>
-        {isFetching && <span className="text-xs text-muted-foreground">Updating…</span>}
+        <h1 className="text-2xl font-semibold text-brand tracking-tight">
+          Patients
+        </h1>
+        {isFetching && (
+          <span className="text-xs text-muted-foreground">Updating…</span>
+        )}
       </div>
 
       <PatientsToolbar
@@ -78,9 +90,18 @@ export default function PatientsPage() {
         sortDir={params.sortDir}
         onSort={handleSort}
         canMutate={canMutate}
-        onView={(p) => { setSelected(p); setViewOpen(true); }}
-        onEdit={(p) => { setSelected(p); setEditOpen(true); }}
-        onDelete={(p) => { setSelected(p); setDeleteOpen(true); }}
+        onView={(p) => {
+          setSelected(p);
+          setViewOpen(true);
+        }}
+        onEdit={(p) => {
+          setSelected(p);
+          setEditOpen(true);
+        }}
+        onDelete={(p) => {
+          setSelected(p);
+          setDeleteOpen(true);
+        }}
       />
 
       <div className="mt-4 flex items-center justify-between text-sm text-muted-foreground">
@@ -115,7 +136,9 @@ export default function PatientsPage() {
         description="Add a new patient record."
         submitLabel="Create"
         submitting={createMut.isPending}
-        onSubmit={(values) => createMut.mutate(values, { onSuccess: () => setCreateOpen(false) })}
+        onSubmit={(values) =>
+          createMut.mutate(values, { onSuccess: () => setCreateOpen(false) })
+        }
       />
 
       {selected && (
@@ -142,7 +165,11 @@ export default function PatientsPage() {
         />
       )}
 
-      <PatientDetailsDialog patient={selected} open={viewOpen} onOpenChange={setViewOpen} />
+      <PatientDetailsDialog
+        patient={selected}
+        open={viewOpen}
+        onOpenChange={setViewOpen}
+      />
 
       <DeletePatientDialog
         patient={selected}
@@ -151,7 +178,9 @@ export default function PatientsPage() {
         deleting={deleteMut.isPending}
         onConfirm={() =>
           selected &&
-          deleteMut.mutate(selected.id, { onSuccess: () => setDeleteOpen(false) })
+          deleteMut.mutate(selected.id, {
+            onSuccess: () => setDeleteOpen(false),
+          })
         }
       />
     </section>

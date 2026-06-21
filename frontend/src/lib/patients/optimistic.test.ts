@@ -12,7 +12,12 @@ const mk = (id: string, last = 'X'): Patient => ({
   createdAt: '',
   updatedAt: '',
 });
-const page: Paginated<Patient> = { data: [mk('1'), mk('2')], page: 1, limit: 10, total: 2 };
+const page: Paginated<Patient> = {
+  data: [mk('1'), mk('2')],
+  page: 1,
+  limit: 10,
+  total: 2,
+};
 
 describe('optimistic reducers', () => {
   it('upsert prepends a new patient and bumps total', () => {

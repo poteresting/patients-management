@@ -14,12 +14,18 @@ describe('patientSchema', () => {
     expect(patientSchema.safeParse(valid).success).toBe(true);
   });
   it('rejects an empty first name', () => {
-    expect(patientSchema.safeParse({ ...valid, firstName: '' }).success).toBe(false);
+    expect(patientSchema.safeParse({ ...valid, firstName: '' }).success).toBe(
+      false,
+    );
   });
   it('rejects a malformed email', () => {
-    expect(patientSchema.safeParse({ ...valid, email: 'nope' }).success).toBe(false);
+    expect(patientSchema.safeParse({ ...valid, email: 'nope' }).success).toBe(
+      false,
+    );
   });
   it('rejects an unparseable dob', () => {
-    expect(patientSchema.safeParse({ ...valid, dob: 'not-a-date' }).success).toBe(false);
+    expect(
+      patientSchema.safeParse({ ...valid, dob: 'not-a-date' }).success,
+    ).toBe(false);
   });
 });

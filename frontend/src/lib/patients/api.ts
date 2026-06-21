@@ -20,7 +20,9 @@ function toQuery(params: PatientsParams): string {
   return q.toString();
 }
 
-export function fetchPatients(params: PatientsParams): Promise<Paginated<Patient>> {
+export function fetchPatients(
+  params: PatientsParams,
+): Promise<Paginated<Patient>> {
   return apiFetch<Paginated<Patient>>(`/patients?${toQuery(params)}`);
 }
 

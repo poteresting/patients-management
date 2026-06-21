@@ -65,9 +65,17 @@ function SortHeader({
   );
 }
 
-
 export function PatientsTable(props: Props) {
-  const { patients, isLoading, isError, onRetry, sortBy, sortDir, onSort, canMutate } = props;
+  const {
+    patients,
+    isLoading,
+    isError,
+    onRetry,
+    sortBy,
+    sortDir,
+    onSort,
+    canMutate,
+  } = props;
 
   return (
     <div className="rounded-lg border">
@@ -75,12 +83,24 @@ export function PatientsTable(props: Props) {
         <TableHeader>
           <TableRow>
             <TableHead>
-              <SortHeader label="Last name" field="lastName" sortBy={sortBy} sortDir={sortDir} onSort={onSort} />
+              <SortHeader
+                label="Last name"
+                field="lastName"
+                sortBy={sortBy}
+                sortDir={sortDir}
+                onSort={onSort}
+              />
             </TableHead>
             <TableHead>First name</TableHead>
             <TableHead className="hidden md:table-cell">Email</TableHead>
             <TableHead className="hidden sm:table-cell">
-              <SortHeader label="DOB" field="dob" sortBy={sortBy} sortDir={sortDir} onSort={onSort} />
+              <SortHeader
+                label="DOB"
+                field="dob"
+                sortBy={sortBy}
+                sortDir={sortDir}
+                onSort={onSort}
+              />
             </TableHead>
             <TableHead className="text-right">Actions</TableHead>
           </TableRow>
@@ -100,7 +120,9 @@ export function PatientsTable(props: Props) {
           {!isLoading && isError && (
             <TableRow>
               <TableCell colSpan={5} className="py-10 text-center">
-                <p role="alert" className="mb-3 text-sm text-destructive">Failed to load patients.</p>
+                <p role="alert" className="mb-3 text-sm text-destructive">
+                  Failed to load patients.
+                </p>
                 <Button variant="outline" size="sm" onClick={onRetry}>
                   Retry
                 </Button>
@@ -110,7 +132,10 @@ export function PatientsTable(props: Props) {
 
           {!isLoading && !isError && patients.length === 0 && (
             <TableRow>
-              <TableCell colSpan={5} className="py-10 text-center text-sm text-muted-foreground">
+              <TableCell
+                colSpan={5}
+                className="py-10 text-center text-sm text-muted-foreground"
+              >
                 No patients found.
               </TableCell>
             </TableRow>
@@ -122,16 +147,28 @@ export function PatientsTable(props: Props) {
               <TableRow key={p.id}>
                 <TableCell className="font-medium">{p.lastName}</TableCell>
                 <TableCell>{p.firstName}</TableCell>
-                <TableCell className="hidden md:table-cell">{p.email}</TableCell>
-                <TableCell className="hidden sm:table-cell">{formatDate(p.dob)}</TableCell>
+                <TableCell className="hidden md:table-cell">
+                  {p.email}
+                </TableCell>
+                <TableCell className="hidden sm:table-cell">
+                  {formatDate(p.dob)}
+                </TableCell>
                 <TableCell className="text-right">
                   <div className="flex justify-end gap-2">
-                    <Button variant="ghost" size="sm" onClick={() => props.onView(p)}>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => props.onView(p)}
+                    >
                       View
                     </Button>
                     {canMutate && (
                       <>
-                        <Button variant="ghost" size="sm" onClick={() => props.onEdit(p)}>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => props.onEdit(p)}
+                        >
                           Edit
                         </Button>
                         <Button

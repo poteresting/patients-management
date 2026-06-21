@@ -14,15 +14,22 @@ interface Props {
   onCancel: () => void;
 }
 
-const FIELDS: { name: keyof PatientFormValues; label: string; type: string }[] = [
-  { name: 'firstName', label: 'First name', type: 'text' },
-  { name: 'lastName', label: 'Last name', type: 'text' },
-  { name: 'email', label: 'Email', type: 'email' },
-  { name: 'phoneNumber', label: 'Phone number', type: 'tel' },
-  { name: 'dob', label: 'Date of birth', type: 'date' },
-];
+const FIELDS: { name: keyof PatientFormValues; label: string; type: string }[] =
+  [
+    { name: 'firstName', label: 'First name', type: 'text' },
+    { name: 'lastName', label: 'Last name', type: 'text' },
+    { name: 'email', label: 'Email', type: 'email' },
+    { name: 'phoneNumber', label: 'Phone number', type: 'tel' },
+    { name: 'dob', label: 'Date of birth', type: 'date' },
+  ];
 
-export function PatientForm({ defaultValues, submitting, submitLabel, onSubmit, onCancel }: Props) {
+export function PatientForm({
+  defaultValues,
+  submitting,
+  submitLabel,
+  onSubmit,
+  onCancel,
+}: Props) {
   const {
     register,
     handleSubmit,
@@ -55,13 +62,20 @@ export function PatientForm({ defaultValues, submitting, submitLabel, onSubmit, 
               {...register(f.name)}
             />
             {errorMsg && (
-              <p id={errorId} className="text-sm text-destructive">{errorMsg}</p>
+              <p id={errorId} className="text-sm text-destructive">
+                {errorMsg}
+              </p>
             )}
           </div>
         );
       })}
       <div className="flex justify-end gap-2 pt-2">
-        <Button type="button" variant="outline" onClick={onCancel} disabled={submitting}>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={onCancel}
+          disabled={submitting}
+        >
           Cancel
         </Button>
         <Button type="submit" disabled={submitting}>
