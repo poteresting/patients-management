@@ -1,6 +1,22 @@
 # Patients Management System
 
-Full-stack patients management — NestJS + Prisma + PostgreSQL backend, Next.js + TypeScript frontend.
+Full-stack patients management — **NestJS + Prisma + PostgreSQL** backend, **Next.js + TypeScript** frontend with **TanStack Query**, **Tailwind CSS** and **shadcn/ui**.
+
+**RBAC** (admin / read-only roles) · **JWT auth** (httpOnly cookie) · server-side **pagination / search / sort** · **Optimistic UI** (chaos-tested rollback)
+
+<p align="center">
+  <img src="docs/img/patients-table.png" alt="Admin view — patients table with search, sortable columns, pagination and CRUD actions" width="47%">
+  <img src="docs/img/login.png" alt="Sign-in page" width="51%">
+</p>
+
+## Highlights
+
+- **Real auth, done safely** — JWT in an httpOnly cookie (no token ever readable from JS) + bcrypt; session derived from `GET /auth/me`
+- **Role-based access control** — `admin` gets full CRUD, `user` is read-only, enforced server-side as NestJS guards
+- **Server-side pagination, search and sorting** — the table never over-fetches
+- **Chaos-tolerant frontend** — the backend deliberately injects 503s and latency (`CHAOS_ENABLED`); the UI survives via TanStack Query retries and optimistic-update rollback
+- **Consistent API error envelope** and a one-command Dockerized stack (Postgres + backend + frontend, migrations + seed included)
+- **Documented decisions** — design specs plus 11 ADRs covering every non-obvious tradeoff
 
 ## Run with Docker (one command)
 
@@ -42,8 +58,6 @@ Log in with **admin@example.com** (full CRUD) or **user@example.com** (read-only
 
 ## Architecture
 See the design specs in [`docs/specs/`](docs/specs/) — [backend](docs/specs/backend-design.md), [frontend](docs/specs/frontend-design.md) — and the decision records (ADRs) in [`docs/research/`](docs/research/).
-
-Highlights: real JWT (httpOnly cookie) + bcrypt; RBAC enforced as guards (authorization-as-data-access); server-side pagination/search/sort; a simulated flaky dependency (latency + 503s) the frontend survives via TanStack Query retries and optimistic-update rollback; consistent error envelope; Dockerized Postgres.
 
 ## Security notes
 
